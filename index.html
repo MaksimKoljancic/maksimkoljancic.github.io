@@ -177,6 +177,10 @@ table.models tr:last-child>*{border-bottom:0}
 .chips span{font-size:.82rem;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .skillrow{margin-bottom:16px}
 .skillrow h4{margin-bottom:8px;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+/* how I build it */
+.hib-fig{margin:26px 0 0}.hib-fig a{display:block}.hib-fig img{width:100%;max-width:880px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}.hib-fig figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;max-width:880px}
+.btn.dark{border-color:var(--ink);color:var(--ink)}.btn.dark:hover{border-color:var(--accent);color:var(--accent)}
+.hib-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 /* contact */
 footer{margin-top:96px;background:var(--ink);color:var(--paper);padding:56px 0 40px}
 footer h2{font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:14px}
@@ -206,7 +210,7 @@ footer .fine{font-size:.82rem;color:#8d8f96;margin:36px 0 0}
 </head>
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="#top">Maksim Koljancic</a>
-<ul><li><a href="#case-study">Case study</a></li><li><a href="#brightside">Brightside</a></li><li><a href="#lark-press">Lark Press</a></li><li><a href="#how-i-work">How I work</a></li></ul></div></nav>
+<ul><li><a href="#case-study">Case study</a></li><li><a href="#brightside">Brightside</a></li><li><a href="#lark-press">Lark Press</a></li><li><a href="#how-i-work">How I work</a></li><li><a href="#how-i-build">How I build it</a></li></ul></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <p class="kicker">Portfolio · Vancouver, BC · Remote, North America</p>
@@ -551,6 +555,43 @@ Avoid: morphing, changed text, extra objects</div>
   <div class="skillrow"><h4>Post</h4><div class="chips"><span>Photoshop</span><span>DaVinci Resolve</span><span>ElevenLabs (audio)</span></div></div>
   <div class="skillrow"><h4>Pipeline</h4><div class="chips"><span>ComfyUI (custom nodes, API nodes, MCP)</span><span>ApiMart and WaveSpeed APIs</span><span>Multi-agent production system</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span></div></div>
   <div class="skillrow"><h4>Prompting</h4><div class="chips"><span>Structured JSON prompts</span><span>Prompting skills written from model documentation</span><span>Role-tagged multi-reference prompts</span><span>Single-variable prompt A/B testing</span></div></div>
+</div></section>
+
+<!-- ============ HOW I BUILD IT ============ -->
+<section class="sec" id="how-i-build"><div class="wrap">
+  <h2>How I build it<span class="dot">.</span></h2>
+  <p class="lede">The most advanced thing I’ve built is a self-hosted MiniMax H3 Image reference-to-image pipeline. An AI agent runs it end to end: it rents the GPU, builds one graph per prompt, queues the jobs, collects the results and stops itself before it overspends. The agent drives ComfyUI through MCP and its HTTP API.</p>
+  <p class="lede" style="margin-top:-10px">I call it “Edit Workflow v3”. It is built on the image-edit branch of Aitrepreneur’s community “MiniMax Image Ultra V1” ComfyUI workflow. I didn’t write that base. My changes are the sampler swap and its tests, the reference set, and the agent that runs it. The graph below is the API graph that was actually queued.</p>
+  <figure class="hib-fig"><a href="assets/img/h3-pipeline-graph-full.png" target="_blank" rel="noopener"><img src="assets/img/h3-pipeline-graph.webp" width="1600" height="1524" loading="lazy" alt="Node graph of the MiniMax H3 edit pipeline: loaders and five references feed a prompt-weight node, then the H3 sampler, decode and crop, then three saved outputs: raw, skin-detail upscale, and depth-aware optical realism"></a>
+  <figcaption>The queued ComfyUI graph. Three models (MiniMax H3 Image UNet in int8, a Qwen3-VL 32B text and vision encoder, the H3 VAE), no LoRAs, CFG 1, no negative prompt. Click for full size.</figcaption></figure>
+
+  <h3 class="sub">What the agent does</h3>
+  <ol class="pipe"><li><span class="no">01</span><b>Rent the GPU</b><p>The agent launches a Massed Compute RTX A6000 (48 GB). A startup script installs the node packs and models; ComfyUI is reached through a tunnel.</p></li><li><span class="no">02</span><b>Load the references</b><p>Five reference images of one subject go into ComfyUI’s input folder.</p></li><li><span class="no">03</span><b>Build one graph per prompt</b><p>From a saved v3 template, changing only the prompt, the seed and the output filename.</p></li><li><span class="no">04</span><b>Queue and poll</b><p>Each graph is queued through ComfyUI’s HTTP API, then <code>/history</code> is polled every 5 seconds.</p></li><li><span class="no">05</span><b>Collect and back up</b><p>Three outputs per prompt are downloaded, timed and logged, then backed up to cloud storage.</p></li><li><span class="no">06</span><b>Resume or stop safely</b><p>Finished outputs are skipped on a restart. A STOP file or a spend reserve halts the batch.</p></li></ol>
+  <p class="note">Each prompt produces three 3072×5472 PNGs: the raw render, a skin-detail upscale, and a depth-aware optical-realism pass (grain, vignette, slight chromatic aberration, lifted blacks). The saved batch runners call the HTTP API directly; the same calls are exposed to the agent through the ComfyUI MCP server.</p>
+
+  <h3 class="sub">How the prompts are written</h3>
+  <div class="two">
+    <ul class="pts">
+      <li><b>One paragraph per image, in the model’s edit-guide order.</b> Define the references (“the person in Picture 1 to 5 is Subject 1”), name the medium (a candid phone snapshot, not a studio portrait), say what stays and what changes, describe the scene, and end with “no text, letters or numbers”.</li>
+      <li><b>Manual prompt mode.</b> The built-in prompt enhancer can’t rewrite clothing or framing, and I skip quality-spam words.</li></ul>
+    <ul class="pts">
+      <li><b>Avoid-lists go in the positive prompt.</b> At CFG 1 there is no negative prompt, so what to avoid is written as part of the description.</li>
+      <li><b>Hard constraints are stated outright.</b> The framing, and what every visible part of the frame is wearing.</li></ul>
+  </div>
+
+  <h3 class="sub">Iteration and numbers</h3>
+  <table class="models"><tbody>
+    <tr><th>v1</th><td>5 test prompts</td><td>A written review found the images too smooth, a garment missing, and a phone visible in shots where it shouldn’t be. I rewrote the failing prompts.</td></tr>
+    <tr><th>v2</th><td>Sampler A/B/C, 15 renders</td><td>Same prompts and seed. LCM 10-step took about 221 s, spectral 6-step about 151.5 s, euler 6-step about 151 s. I picked spectral 6: about 31% faster with the same likeness.</td></tr>
+    <tr><th>v3</th><td>Better mid-range reference</td><td>Swapped one reference for a mid-range angle, then checked it with face and crop inspection sheets.</td></tr>
+    <tr><th>Production</th><td>60-prompt batches</td><td>A fixed seed per prompt, and a phrasing A/B test on the first renders.</td></tr>
+    <tr><th>Cost</th><td>About $0.022 an image</td><td>The A6000 is $0.4275 an hour. A render takes about 184 s on average, so roughly $0.022 per image (an estimate that leaves out machine boot). A 5-prompt test batch took about 16 minutes, roughly $0.12.</td></tr>
+  </tbody></table>
+  <div class="hib-links">
+    <a class="btn dark" href="assets/doc/minimax-h3-edit-v3-api-graph-sanitized.json" download>Download the API graph (JSON, prompt removed)</a>
+    <a class="btn dark" href="assets/img/h3-pipeline-graph-full.png" target="_blank" rel="noopener">Graph, full size</a>
+  </div>
+  <p class="note">The JSON is the graph I queue, with the prompt text and reference filenames replaced by placeholders. It needs the models and custom nodes named in the graph.</p>
 </div></section>
 </main>
 
