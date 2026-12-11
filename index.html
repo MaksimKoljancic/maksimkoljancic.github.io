@@ -560,7 +560,7 @@ Avoid: morphing, changed text, extra objects</div>
 <!-- ============ HOW I BUILD IT ============ -->
 <section class="sec" id="how-i-build"><div class="wrap">
   <h2>How I build it<span class="dot">.</span></h2>
-  <p class="lede">The most advanced thing I’ve built is a self-hosted MiniMax H3 Image reference-to-image pipeline. An AI agent runs it end to end: it rents the GPU, builds one graph per prompt, queues the jobs, collects the results and stops itself before it overspends. The agent drives ComfyUI through MCP and its HTTP API.</p>
+  <p class="lede">The first pipeline is a self-hosted MiniMax H3 Image reference-to-image pipeline. An AI agent runs it end to end: it rents the GPU, builds one graph per prompt, queues the jobs, collects the results and stops itself before it overspends. The agent drives ComfyUI through MCP and its HTTP API.</p>
   <p class="lede" style="margin-top:-10px">I call it “Edit Workflow v3”. It is built on the image-edit branch of Aitrepreneur’s community “MiniMax Image Ultra V1” ComfyUI workflow. I didn’t write that base. My changes are the sampler swap and its tests, the reference set, and the agent that runs it. The graph below is the API graph that was actually queued.</p>
   <figure class="hib-fig"><a href="assets/img/h3-pipeline-graph-full.png" target="_blank" rel="noopener"><img src="assets/img/h3-pipeline-graph.webp" width="1600" height="1524" loading="lazy" alt="Node graph of the MiniMax H3 edit pipeline: loaders and five references feed a prompt-weight node, then the H3 sampler, decode and crop, then three saved outputs: raw, skin-detail upscale, and depth-aware optical realism"></a>
   <figcaption>The queued ComfyUI graph. Three models (MiniMax H3 Image UNet in int8, a Qwen3-VL 32B text and vision encoder, the H3 VAE), no LoRAs, CFG 1, no negative prompt. Click for full size.</figcaption></figure>
@@ -592,6 +592,45 @@ Avoid: morphing, changed text, extra objects</div>
     <a class="btn dark" href="assets/img/h3-pipeline-graph-full.png" target="_blank" rel="noopener">Graph, full size</a>
   </div>
   <p class="note">The JSON is the graph I queue, with the prompt text and reference filenames replaced by placeholders. It needs the models and custom nodes named in the graph.</p>
+
+  <h3 class="sub" id="refmod">Long-take video: OBVPM timeline + RefMod <small>my production build and automation of a public approach</small></h3>
+  <p class="lede" style="margin-bottom:18px">The second pipeline keeps one character consistent across a long single-take video. It combines two public community building blocks: <a href="https://github.com/chanon/comfyui-obvpm-timeline" target="_blank" rel="noopener">chanon’s OBVPM timeline</a> (version 007A), which extends a video in latent space, and <a href="https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod" target="_blank" rel="noopener">RefMod</a>, a small identity bundle made by encoding reference pictures into MiniMax H3’s latent space, with no training. The combination itself is public too; a <a href="https://note.com/synth_brain/n/n78e44e3b393b?hl=en" target="_blank" rel="noopener">note.com article</a> ships an OBVPM + RefMod workflow. What is mine is the production build around it, and the automation that ran it.</p>
+  <div class="two">
+    <ul class="pts">
+      <li><b>The merge.</b> A script combined the public OBVPM timeline graph with RefMod. It removed the 4 reference-picture loader nodes, added the RefMod loader and apply nodes, and applied RefMod before <code>H3MCtxApplyPins</code>, so every extension re-applies the identity bundle on top of the motion carried from the previous take.</li>
+      <li><b>The reference bundle recipe.</b> 5 images, Full Reference mode, ref resolution 1024, grid 16, 22 latent frames, concept “identity”, applied at strength 0.9 with retention 0.85.</li>
+      <li><b>Headless-browser queue driver.</b> A script opens the ComfyUI UI in a headless browser, loads the workflow, fills in the bundle, prompt, seed and extend settings, and queues the take.</li>
+      <li><b>Rented GPU through a tunnel.</b> A Massed Compute GPU is launched and set up by a startup script, and reached through a tunnel.</li></ul>
+    <ul class="pts">
+      <li><b>Best-of-3-seeds extension loop.</b> Each extension is tried with up to 3 seeds (1295, 1296, 1297), and the best take is kept.</li>
+      <li><b>Two-layer seam QC.</b> Layer one is the timeline’s own seam verdict. Layer two is my own frame-difference check, which flags a sudden jump between frames. A take scores a penalty for a hard seam plus each flagged cut, and the lowest score wins.</li>
+      <li><b>Resumable autopilot with a watchdog.</b> It runs the whole plan, skips finished takes after a restart, and restarts its waiter if a render goes silent for too long.</li>
+      <li><b>How it was controlled.</b> An AI agent built and ran this automation. Takes were queued by the headless-browser script driving the ComfyUI UI; monitoring and downloads used ComfyUI’s HTTP API.</li></ul>
+  </div>
+  <figure class="hib-fig"><a href="assets/img/refmod-graph-full.png" target="_blank" rel="noopener"><img src="assets/img/refmod-graph-crop.webp" width="2125" height="1249" loading="lazy" alt="Crop of the queued RefMod and OBVPM timeline graph, showing the reference-to-video node, the two RefMod nodes, the timeline pins node, the sampler, decode and save"></a>
+  <figcaption>Detail of the queued graph: the RefMod loader and apply nodes (red) sit between the reference-to-video node and the timeline pins node. The full graph has 62 nodes, so this is a crop; <a href="assets/img/refmod-graph-full.png" target="_blank" rel="noopener">open the full-size graph</a>.</figcaption></figure>
+
+  <h3 class="sub">Prompting</h3>
+  <ul class="pts">
+    <li><b>MiniMax’s six-section reference-to-video format.</b> <code>subject_definitions</code>, <code>summary</code>, <code>retention_analysis</code>, <code>detailed_description</code>, <code>overall_soundscape</code> and <code>non_diegetic_music</code>. See <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md" target="_blank" rel="noopener">MiniMax’s prompt writing guide</a> and <a href="https://www.youtube.com/watch?v=2K6-OtV_Vbc" target="_blank" rel="noopener">Dainamo’s RefMod tutorial</a>.</li>
+    <li><b>Identity comes from the RefMod, not the prompt.</b> The subject is defined as the person whose face, hair and likeness come from the loaded RefMod, plus an outfit line repeated word for word in every take.</li>
+    <li><b>One continuous take per prompt.</b> A single shot, with “no cut, no change of angle” stated. Each continuation prompt is written after looking at the previous take’s last frame and starts from exactly that state. Location changes happen inside a take, never at a join.</li>
+    <li><b>Audio kept plain.</b> Ambient sound only, no speech and no music, so the sound stays consistent across joins.</li>
+  </ul>
+
+  <h3 class="sub">Results</h3>
+  <table class="models"><tbody>
+    <tr><th>Renders</th><td>14</td><td>About 754 s each.</td></tr>
+    <tr><th>Extensions</th><td>13</td><td>Each added 12.9 s of video.</td></tr>
+    <tr><th>Seam QC</th><td>9 hard cuts, 4 seamless</td><td>The QC flagged 9 of the 13 extensions as hard cuts and passed 4 as seamless. Catching the hard cuts automatically, and retrying with another seed, is the point of the loop.</td></tr>
+    <tr><th>Accepted</th><td>6 takes, 91.6 s</td><td>The accepted takes made a 91.6 s preview. Some were accepted without a fully clean join.</td></tr>
+    <tr><th>Cost</th><td>About $0.34 per extension</td><td>About $4.81 for all 14 renders. Both are estimates: the GPU price for those runs isn’t in the logs, so the rate is assumed.</td></tr>
+  </tbody></table>
+  <div class="hib-links">
+    <a class="btn dark" href="assets/doc/minimax-h3-refmod-timeline-api-graph-sanitized.json" download>Download the RefMod API graph (JSON, prompt removed)</a>
+    <a class="btn dark" href="assets/img/refmod-graph-full.png" target="_blank" rel="noopener">RefMod graph, full size</a>
+  </div>
+  <p class="note">Other public references: <a href="https://github.com/chanon/comfyui-obvpm" target="_blank" rel="noopener">comfyui-obvpm</a>, the <a href="https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder" target="_blank" rel="noopener">RefMod create and inspect nodes</a>, a <a href="https://huggingface.co/datasets/malcolmrey/workflows/blob/main/H3/workflow_minimaxh3_refmod.json" target="_blank" rel="noopener">public RefMod example workflow</a>. The JSON is the graph posted for one accepted extension take, with the prompt replaced by a placeholder skeleton and the bundle name made generic.</p>
 </div></section>
 </main>
 
