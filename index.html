@@ -221,6 +221,7 @@ footer .fine{font-size:.82rem;color:#8d8f96;margin:36px 0 0}
     <a class="btn primary" href="#case-study">See the case study</a>
     <a class="btn" href="https://www.linkedin.com/in/maksimkoljancic/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="mailto:maksim.koljancic@gmail.com">maksim.koljancic@gmail.com</a>
+    <a class="btn" href="#how-i-build">Long-take AI video workflow</a>
   </div>
   <div class="herostats">
     <div><b>7.17<em>M</em></b><span>organic views across 106 reels</span></div>
@@ -596,13 +597,19 @@ Avoid: morphing, changed text, extra objects</div>
     <tr><th>Renders</th><td>14</td><td>About 754 s each.</td></tr>
     <tr><th>Extensions</th><td>13</td><td>Each added 12.9 s of video.</td></tr>
     <tr><th>Seam QC</th><td>9 hard cuts, 4 seamless</td><td>The QC flagged 9 of the 13 extensions as hard cuts and passed 4 as seamless. Catching the hard cuts automatically, and retrying with another seed, is the point of the loop.</td></tr>
-    <tr><th>Accepted</th><td>6 takes, 91.6 s</td><td>The accepted takes made a 91.6 s preview. Some were accepted without a fully clean join.</td></tr>
+    <tr><th>Accepted</th><td>6 takes, 91.6 s</td><td>The accepted takes made a 91.6 s preview. Some were accepted without a fully clean join. The saved workflow is one ComfyUI file; the automation fills in the bundle, prompt, seed and extend settings for each take, so any take can be rerun with a different seed.</td></tr>
     <tr><th>Cost</th><td>About $0.34 per extension</td><td>About $4.81 for all 14 renders. Both are estimates: the GPU price for those runs isn’t in the logs, so the rate is assumed.</td></tr>
   </tbody></table>
   <div class="hib-links">
     <a class="btn dark" href="assets/img/refmod-canvas-v2-full.png" target="_blank" rel="noopener">Full canvas, full size (89 nodes)</a>
     <a class="btn dark" href="assets/img/refmod-graph-full.png" target="_blank" rel="noopener">Diagram of the queued 62-node graph (Graphviz)</a>
   </div>
+  <h3 class="sub" id="identity-drift">Fixing identity drift</h3>
+  <ul>
+    <li><b>LoRA drift:</b> my character LoRA kept adding jewelry nobody asked for. At CFG 1.0 negative prompts have no effect, so I lowered the LoRA weight from 1.0 to 0.85 and wrote the constraint positively, which fixed it.</li>
+    <li><b>Reference drift:</b> when the character's reference images had drifted, I swapped in new 4K portrait and turnaround refs and rebuilt the identity bundles.</li>
+    <li><b>Video identity:</b> when the first RefMod bundles lost props or clothing, I named the clothing and stated “phone body not visible” in the prompt instead of negating it.</li>
+  </ul>
   <p class="note">Other public references: <a href="https://github.com/chanon/comfyui-obvpm" target="_blank" rel="noopener">comfyui-obvpm</a>, the <a href="https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder" target="_blank" rel="noopener">RefMod create and inspect nodes</a>, a <a href="https://huggingface.co/datasets/malcolmrey/workflows/blob/main/H3/workflow_minimaxh3_refmod.json" target="_blank" rel="noopener">public RefMod example workflow</a>. The screenshots are my saved workflow in its own layout. The diagram is drawn from the 62-node graph queued for one accepted extension take, with the prompt replaced by a placeholder skeleton and the bundle name made generic.</p>
 </div></section>
 </main>
@@ -610,6 +617,7 @@ Avoid: morphing, changed text, extra objects</div>
 <footer id="contact"><div class="wrap">
   <h2>Let’s make ads that perform<span class="dot">.</span></h2>
   <p>Open to remote roles in North America. The fastest way to reach me is email.</p>
+  <p>Also open to AI video production roles: ComfyUI workflows, character consistency and finishing.</p>
   <div class="links" style="margin-bottom:0">
     <a class="btn primary" href="mailto:maksim.koljancic@gmail.com">maksim.koljancic@gmail.com</a>
     <a class="btn" href="https://www.linkedin.com/in/maksimkoljancic/" target="_blank" rel="noopener">LinkedIn</a>
