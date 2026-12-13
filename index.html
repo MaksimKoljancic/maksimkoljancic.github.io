@@ -206,6 +206,17 @@ footer .fine{font-size:.82rem;color:#8d8f96;margin:36px 0 0}
  .lark-fixes{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* UGC reel block (added Dec 12 2026) */
+.ugc-ref{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-top:22px;align-items:start}
+.ugc-ref img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.ugc-models{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px;align-items:start}
+.ugc-h{font-size:1.15rem;margin:0 0 12px}.ugc-h small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:2px}
+.ugc-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ugc-pair video{width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#e9e4d9}
+.ugc-label{display:inline-block;font-family:"Label";font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.ugc-pair figcaption{font-size:.84rem}
+@media(max-width:900px){.ugc-models{grid-template-columns:1fr}}
+@media(max-width:560px){.ugc-ref{grid-template-columns:1fr}.ugc-ref img{max-width:240px}.ugc-pair{gap:10px}}
 </style>
 </head>
 <body>
@@ -468,13 +479,39 @@ Avoid: morphing, changed text, extra objects</div>
 
   <!-- ===== Character consistency ===== -->
   <h3 class="sub" id="character-consistency">Character consistency <small>an original, fictional spokesperson</small></h3>
-  <p class="lede" style="font-size:1.02rem">A UGC-style creator for the same fictional brand, generated from text only and locked before any video was made: turnaround first, then one first frame holding the mint pouch, then motion. The turnaround and first frame cost about $0.03 and $0.10; the 8-second Seedance 2.5 Flash cut was $1.14, one render.</p>
-  <figure class="cc-turn"><img src="assets/img/SP-1-turnaround.webp" width="1600" height="904" loading="lazy" alt="Fictional spokesperson turnaround: front, three-quarter, profile and full-body views"><figcaption>1 · Locked turnaround: front, three-quarter, profile, full body. Every later frame is checked against it.</figcaption><p class="model-note"><b>Model</b> MiniMax H3 Image, text only, 16:9 at 2K. <b>Why</b> One render gives all four views on one sheet, so it reads as the same person from every angle, and with no reference images no real face can leak in.</p></figure>
+  <p class="lede" style="font-size:1.02rem">A UGC-style creator for the same fictional brand: a turnaround first, then a portrait reference, then motion. The first references looked like retouched studio shots, so both were remade in Seedream 5.5 for realism; the two new references cost about $0.04 each.</p>
+  <figure class="cc-turn"><img src="assets/img/SP-1-turnaround-seedream55.webp" width="1600" height="900" loading="lazy" alt="Realistic turnaround of the fictional spokesperson: front, three-quarter, profile and full-body views"><figcaption>1 · Realistic turnaround: front, three-quarter, profile, full body, shot like a photo against a plain room wall. Every later frame is checked against it.</figcaption><p class="model-note"><b>Model</b> Seedream 5.5, 16:9 at 2K, with the front and full-body crops of the earlier turnaround as references; about $0.04. <b>Why</b> The earlier turnaround looked like a retouched studio sheet. Seedream 5.5 kept her face, hair and outfit while giving natural skin texture and real window light, and one render still gives all four views on one sheet. The prompt said to take only her face, hair and build from the references, not their backdrop or lighting.</p></figure>
   <div class="cc-row">
-    <figure><img src="assets/img/SP-2-first-frame.webp" width="800" height="1417" loading="lazy" alt="Locked first frame of the spokesperson holding the mint pouch"><figcaption>2 · Locked first frame with the mint pouch; the wordmark spelled right.</figcaption><p class="model-note"><b>Model</b> MiniMax H3 Image in edit mode, three references. <b>Why</b> The face came from the locked turnaround, the pouch from the locked mint ref and the logo from the wordmark file, so every element had an approved source.</p></figure>
-    <figure><video muted loop playsinline preload="none" poster="assets/img/poster-SP3-lift.jpg" data-auto><source src="assets/video/SP3-lift.mp4" type="video/mp4"></video><figcaption>3 · Motion from that frame (8 s). Same face, same logo, natural hands.</figcaption><p class="model-note"><b>Model</b> Seedance 2.5 Flash, 720p, 8 s, first frame only. <b>Why</b> Starting the clip on the locked still keeps the face, pouch and wordmark exactly as approved.</p></figure>
-    <!-- ===== SP4 SLOT: talking UGC cut. Replace assets/video/SP4-talking.mp4 (and assets/img/poster-SP4-talking.jpg) to update; the markup stays the same. ===== -->
-    <figure class="slot" id="sp4-slot"><span class="badge">4 · Talking UGC cut, sound on</span><video controls playsinline preload="none" poster="assets/img/poster-SP4-talking.jpg"><source src="assets/video/SP4-talking.mp4" type="video/mp4"></video><figcaption>Same first frame, now with a scripted line: voice and lip movement come from the same Seedance 2.5 Flash render, with burned-in captions for muted viewing. Press play for sound.</figcaption><p class="model-note"><b>Model</b> Seedance 2.5 Flash, 12 s, audio on. <b>Why</b> It generates speech and lip movement in the same pass as the picture, so there was no separate voice or lip-sync step.</p></figure>
+    <figure><img src="assets/img/SP-2-portrait-seedream55.webp" width="800" height="1422" loading="lazy" alt="Realistic casual phone portrait of the fictional spokesperson at home"><figcaption>2 · Realistic reference portrait: a casual phone photo at home, used as her face reference for the reels below.</figcaption><p class="model-note"><b>Model</b> Seedream 5.5, 9:16 at 2K, with the front and three-quarter crops of the earlier turnaround as references; about $0.04. <b>Why</b> A phone-style portrait matches the look of an amateur reel better than a studio still, and it gave natural skin, real window light and a relaxed, mid-laugh expression.</p></figure>
+  </div>
+
+  <!-- ===== UGC reel: dog-owner amateur reel, raw and edited, Seedance 2.5 and HappyWan (added Dec 12 2026) ===== -->
+  <div class="ugc-reel" id="ugc-reel">
+  <h3 class="sub" id="ugc-reel-title">UGC reel <small>a 12-second amateur dog-owner reel, same brief on two models</small></h3>
+  <p class="lede" style="font-size:1.02rem">The same spokesperson, made more realistic, in a 12-second vertical Instagram reel filmed like a phone selfie. The brief: the dog’s face lunges at the lens on frame 0, the dog takes the chew by about 4 s, she says “okay, he’s obsessed” while he crunches, and the last seconds settle back to the opening framing so the reel loops. Each model is shown twice: the raw output with no edits, and the edited version.</p>
+  <div class="ugc-ref">
+    <figure><img src="assets/img/ugc-reference-A2-s2.webp" width="720" height="1280" loading="lazy" alt="Realistic reference portrait of the fictional spokesperson at home, taken like a casual phone photo"><figcaption>New realistic reference: the same fictional spokesperson, remade as a casual phone portrait at home.</figcaption></figure>
+    <div><p class="model-note"><b>Model</b> Seedream 5.5, 2K, 9:16, with the earlier turnaround crops as references. <b>Why</b> The earlier reference looked like a retouched studio shot. Seedream 5.5 gave natural skin texture, real window light and a relaxed, mid-laugh expression, which suits an amateur phone reel. The prompt said to take only her face, hair and build from the references, not their background or lighting.</p>
+    <p class="model-note"><b>References</b> Both reels ran in reference mode with three images: her new portrait, a dog reference made in Seedream 5.5, and the locked mint pouch. <b>Why</b> Props and the dog drift when they are only described in text, and Seedance can’t take a first frame and references in the same request.</p></div>
+  </div>
+  <div class="ugc-models">
+    <div class="ugc-model">
+      <h4 class="ugc-h">Seedance 2.5 <small>full, 720p, 12 s, sound on</small></h4>
+      <div class="ugc-pair">
+        <figure><span class="ugc-label">Raw output</span><video muted loop playsinline controls preload="none" poster="assets/img/poster-ugc-seedance25-raw.jpg" data-auto><source src="assets/video/ugc-seedance25-raw.mp4" type="video/mp4"></video><figcaption>Raw output: the render exactly as the model made it, with no edits.</figcaption></figure>
+        <figure><span class="ugc-label">Edited</span><video muted loop playsinline controls preload="none" poster="assets/img/poster-ugc-seedance25-edited.jpg" data-auto><source src="assets/video/ugc-seedance25-edited.mp4" type="video/mp4"></video><figcaption>Edited: the same render with the hook text “POV: he hears the treat bag from 3 rooms away” added in the top third for the first 3 seconds, and upscaled to 1080 × 1920.</figcaption></figure>
+      </div>
+      <p class="model-note"><b>Model</b> Seedance 2.5 full, 720p, 12 s, audio on, reference mode with her portrait, the dog reference and the pouch; $2.60 per render. <b>Why</b> It follows timestamped beat blocks, so the hook could be built into frame 0. The dog lunges at the lens from the first frame, takes the chew at about 3.5 s, and the end returns near the opening framing for the loop. Her voice, the bag crinkle and the crunch are generated with the picture.</p>
+    </div>
+    <div class="ugc-model">
+      <h4 class="ugc-h">HappyWan <small>Alibaba’s newest video model, released Dec 7, 2026, closed weights</small></h4>
+      <div class="ugc-pair">
+        <figure><span class="ugc-label">Raw output</span><video muted loop playsinline controls preload="none" poster="assets/img/poster-ugc-happywan-raw.jpg" data-auto><source src="assets/video/ugc-happywan-raw.mp4" type="video/mp4"></video><figcaption>Raw output: the render exactly as the model made it, with no edits.</figcaption></figure>
+        <figure><span class="ugc-label">Edited</span><video muted loop playsinline controls preload="none" poster="assets/img/poster-ugc-happywan-edited.jpg" data-auto><source src="assets/video/ugc-happywan-edited.mp4" type="video/mp4"></video><figcaption>Edited: the same render with the same hook text added for the first 3 seconds, handheld shake added in post, and upscaled to 1080 × 1920.</figcaption></figure>
+      </div>
+      <p class="model-note"><b>Model</b> HappyWan, Alibaba’s newest video model (released December 7, 2026; closed weights, API only), 720p, 12 s, audio on, same three references; $1.03 per render. <b>Why</b> It holds faces from references well and costs less than half of Seedance 2.5. It was prompted as one simple timed cycle instead of timestamp blocks, which can cause hard cuts. The dog’s nose fills frame 0 and its gaze returns to the lens at the end, but the dog takes the chew at about 5 s, later than the 4 s target.</p>
+    </div>
+  </div>
   </div>
 
   <!-- ===== Ming layer split ===== -->
