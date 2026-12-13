@@ -217,11 +217,28 @@ footer .fine{font-size:.82rem;color:#8d8f96;margin:36px 0 0}
 .ugc-pair figcaption{font-size:.84rem}
 @media(max-width:900px){.ugc-models{grid-template-columns:1fr}}
 @media(max-width:560px){.ugc-ref{grid-template-columns:1fr}.ugc-ref img{max-width:240px}.ugc-pair{gap:10px}}
+
+/* Krea compare block (added Dec 13 2026) */
+.kc-head,.kc-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kc-head{margin-top:8px;font-family:"Label";font-weight:600;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);align-items:end}
+.kc-rows{margin-top:8px}.kc-row{margin-bottom:26px}
+.kc-cells img,.kc-gallery img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#e9e4d9}
+.kc-cells figure{margin:0}.kc-mlabel{display:none}
+.kc-cap{font-size:.84rem;color:var(--muted);margin-top:8px}
+.kc-links{font-size:.88rem;color:var(--muted);margin-top:4px}.kc-links a{color:var(--ink)}
+.kc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.kc-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.kc-card h4{font-size:1.05rem;margin:0}.kc-card h4 small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:2px}
+.kc-price{font-family:"Display";font-size:2rem;line-height:1;margin:14px 0 14px;color:var(--ink)}.kc-price small{font-family:"Body";font-size:.82rem;color:var(--muted);margin-left:4px}
+.kc-card dl{display:grid;gap:10px}.kc-card dt{font-family:"Label";font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}.kc-card dd{font-size:.88rem;line-height:1.45}
+.kc-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kc-gallery figure{margin:0}
+@media(max-width:900px){.kc-cards{grid-template-columns:1fr}.kc-gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.kc-head{display:none}.kc-cells{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}.kc-cells figure{flex:0 0 74%;scroll-snap-align:start}.kc-mlabel{display:block;font-family:"Label";font-weight:600;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;min-height:2.4em}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="#top">Maksim Koljancic</a>
-<ul><li><a href="#case-study">Case study</a></li><li><a href="#brightside">Brightside</a></li><li><a href="#lark-press">Lark Press</a></li><li><a href="#how-i-work">How I work</a></li><li><a href="#how-i-build">How I build it</a></li></ul></div></nav>
+<ul><li><a href="#case-study">Case study</a></li><li><a href="#brightside">Brightside</a></li><li><a href="#krea-compare">Model test</a></li><li><a href="#lark-press">Lark Press</a></li><li><a href="#how-i-work">How I work</a></li><li><a href="#how-i-build">How I build it</a></li></ul></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <p class="kicker">Portfolio · Vancouver, BC · Remote, North America</p>
@@ -525,6 +542,83 @@ Avoid: morphing, changed text, extra objects</div>
     <figure class="ming-ba"><img src="assets/img/ming-wordmark-before-after.webp" width="1400" height="559" loading="lazy" alt="Wordmark layer before and after: left, the whole cream front label of the pouch; right, only the Brightside Chews wordmark and sun mark on transparency"><figcaption><b>Wordmark layer, before and after</b>Left: the model’s layer 1, the whole front label. Right: the cleaned layer, only the wordmark and sun mark on transparency, same size and position so it still composites in place.</figcaption></figure>
   </div>
   <p class="model-note"><b>Model</b> Ming-Image 0.2 Design-Layer (6B, open weights), on a rented A100. <b>Why</b> It is built to split one flat design into ordered transparent layers, and with open weights I could run it myself for about $0.32 instead of cutting every layer out by hand.</p>
+</div></section>
+
+<!-- ============ KREA COMPARE (added Dec 13 2026) ============ -->
+<section class="sec" id="krea-compare"><div class="wrap">
+  <span class="pill real">Model test · same prompts, three models</span>
+  <h2>Which model gives the most believable person for the money<span class="dot">?</span></h2>
+  <p class="lede">I don’t just reach for the newest model. I test it, price it and use whichever wins for the job. Here is that test on character realism: the same six prompts for amateur phone-style photos, run on Krea 2 Turbo in my own ComfyUI with realism LoRAs and a skin-detail pass, on base Krea 2 Raw, and on the newer, closed Krea 3 through its API. All the people are fictional and AI-generated.</p>
+
+  <div class="kc-head" aria-hidden="true"><span>Krea 2 Turbo + realism LoRAs + skin-detail pass</span><span>Krea 2 Raw</span><span>Krea 3 (API)</span></div>
+  <div class="kc-rows">
+    <div class="kc-row">
+      <div class="kc-cells"><figure><span class="kc-mlabel">Krea 2 Turbo + realism LoRAs + skin-detail pass</span><img src="assets/img/krea-compare-train-commute-turbo.webp" width="720" height="960" loading="lazy" alt="Krea 2 Turbo: a 34-year-old woman on a crowded commuter train, same prompt"></figure><figure><span class="kc-mlabel">Krea 2 Raw</span><img src="assets/img/krea-compare-train-commute-raw.webp" width="720" height="960" loading="lazy" alt="Krea 2 Raw: a 34-year-old woman on a crowded commuter train, same prompt"></figure><figure><span class="kc-mlabel">Krea 3 (API)</span><img src="assets/img/krea-compare-train-commute-krea3.webp" width="720" height="960" loading="lazy" alt="Krea 3: a 34-year-old woman on a crowded commuter train, same prompt"></figure></div>
+      <p class="kc-cap">Train commute, flash</p>
+    </div>
+    <div class="kc-row">
+      <div class="kc-cells"><figure><span class="kc-mlabel">Krea 2 Turbo + realism LoRAs + skin-detail pass</span><img src="assets/img/krea-compare-supermarket-aisle-turbo.webp" width="720" height="960" loading="lazy" alt="Krea 2 Turbo: a 58-year-old man in a supermarket aisle, same prompt"></figure><figure><span class="kc-mlabel">Krea 2 Raw</span><img src="assets/img/krea-compare-supermarket-aisle-raw.webp" width="720" height="960" loading="lazy" alt="Krea 2 Raw: a 58-year-old man in a supermarket aisle, same prompt"></figure><figure><span class="kc-mlabel">Krea 3 (API)</span><img src="assets/img/krea-compare-supermarket-aisle-krea3.webp" width="720" height="960" loading="lazy" alt="Krea 3: a 58-year-old man in a supermarket aisle, same prompt"></figure></div>
+      <p class="kc-cap">Supermarket aisle, fluorescent light</p>
+    </div>
+    <div class="kc-row">
+      <div class="kc-cells"><figure><span class="kc-mlabel">Krea 2 Turbo + realism LoRAs + skin-detail pass</span><img src="assets/img/krea-compare-gym-mirror-selfie-turbo.webp" width="720" height="960" loading="lazy" alt="Krea 2 Turbo: a 38-year-old woman taking a mirror selfie in a gym locker room, same prompt"></figure><figure><span class="kc-mlabel">Krea 2 Raw</span><img src="assets/img/krea-compare-gym-mirror-selfie-raw.webp" width="720" height="960" loading="lazy" alt="Krea 2 Raw: a 38-year-old woman taking a mirror selfie in a gym locker room, same prompt"></figure><figure><span class="kc-mlabel">Krea 3 (API)</span><img src="assets/img/krea-compare-gym-mirror-selfie-krea3.webp" width="720" height="960" loading="lazy" alt="Krea 3: a 38-year-old woman taking a mirror selfie in a gym locker room, same prompt"></figure></div>
+      <p class="kc-cap">Gym locker room, mirror selfie</p>
+    </div>
+    <div class="kc-row">
+      <div class="kc-cells"><figure><span class="kc-mlabel">Krea 2 Turbo + realism LoRAs + skin-detail pass</span><img src="assets/img/krea-compare-kitchen-table-turbo.webp" width="720" height="960" loading="lazy" alt="Krea 2 Turbo: an 84-year-old woman at a kitchen table, same prompt"></figure><figure><span class="kc-mlabel">Krea 2 Raw</span><img src="assets/img/krea-compare-kitchen-table-raw.webp" width="720" height="960" loading="lazy" alt="Krea 2 Raw: an 84-year-old woman at a kitchen table, same prompt"></figure><figure><span class="kc-mlabel">Krea 3 (API)</span><img src="assets/img/krea-compare-kitchen-table-krea3.webp" width="720" height="960" loading="lazy" alt="Krea 3: an 84-year-old woman at a kitchen table, same prompt"></figure></div>
+      <p class="kc-cap">Kitchen table, flash</p>
+    </div>
+  </div>
+  <p class="kc-links">Four of the six rows shown. <a href="assets/img/krea-compare-best-of-2-sheet.webp" target="_blank" rel="noopener">All six rows, best of two tries per model</a> · <a href="assets/img/krea-compare-all-tries-sheet.webp" target="_blank" rel="noopener">Every try, nothing hidden</a></p>
+
+  <h3 class="sub">What each one cost <small>per image, from timing logs and billing records</small></h3>
+  <div class="kc-cards">
+    <article class="kc-card">
+      <h4>Krea 2 Turbo <small>+ realism LoRAs + skin-detail pass</small></h4>
+      <p class="kc-price">≈ 0.4¢ <small>per image</small></p>
+      <dl>
+        <div><dt>Runs on</dt><dd>My own ComfyUI on a rented 48 GB A6000 GPU. Open weights.</dd></div>
+        <div><dt>Speed</dt><dd>About 34 s per image (12 steps).</dd></div>
+        <div><dt>Customising</dt><dd>Full: LoRAs, sampler, skin-detail pass, any workflow.</dd></div>
+        <div><dt>What I saw</dt><dd>Looks the most like a real phone photo: uneven flash, messy rooms, ordinary skin. It kept the ages I prompted. It is softer on fine detail than Krea 3.</dd></div>
+      </dl>
+    </article>
+    <article class="kc-card">
+      <h4>Krea 2 Raw</h4>
+      <p class="kc-price">≈ 1.7¢ <small>per image</small></p>
+      <dl>
+        <div><dt>Runs on</dt><dd>The same GPU and graph, same LoRAs and skin pass. Open weights.</dd></div>
+        <div><dt>Speed</dt><dd>About 146 s per image (30 steps), roughly 4× slower than Turbo.</dd></div>
+        <div><dt>Customising</dt><dd>Full, same as Turbo.</dd></div>
+        <div><dt>What I saw</dt><dd>Smoother and more posed. Clean, but closer to an editorial photo than a phone snap.</dd></div>
+      </dl>
+    </article>
+    <article class="kc-card">
+      <h4>Krea 3 <small>closed, API</small></h4>
+      <p class="kc-price">9¢ <small>per image</small></p>
+      <dl>
+        <div><dt>Runs on</dt><dd>WaveSpeed’s API (krea/v3/text-to-image). Closed weights.</dd></div>
+        <div><dt>Speed</dt><dd>Not timed.</dd></div>
+        <div><dt>Customising</dt><dd>Prompt, seed and size only. No LoRAs, no negative prompt, no extra passes.</dd></div>
+        <div><dt>What I saw</dt><dd>The sharpest and most detailed, but it aged some of the characters (the 34-year-old on the train reads closer to 50), gave some faces waxy red cheeks and used a harsher flash.</dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="model-note"><b>Why</b> By my eye, on these prompts, LoRAs and ComfyUI tuning pushed an open-weights model to a more believable amateur look than the newer closed model, at roughly 1/22 of the per-image cost (about 1/17 at the list GPU price). That is the whole claim. Krea 3 still has more raw detail, and it is a fine pick when sharpness matters more than looking candid.</p>
+  <p class="model-note"><b>Cost</b> GPU cost is the $0.43 per hour I paid (with a coupon; list price is $0.57 per hour, which makes it about 0.5¢ for Turbo and 2.3¢ for Raw) times the measured time per image: the median of 44 Turbo renders of two images each, and 9 Raw renders of two. Krea 3 is the 12 charges on the WaveSpeed bill, 9¢ each, $1.08 in total. These per-image numbers leave out set-up and idle time. The whole GPU session, including setup and model downloads, ran about 3.2 hours, so roughly $1.40 for about 106 images, or about 1.3¢ each on average. That figure is derived from the message timestamps, not from an invoice.</p>
+  <p class="model-note"><b>Caveats</b> Small sample: 6 characters, 2 tries per model, and I picked the best of each pair by eye, so this is my judgement and not a benchmark. The prompts were written and tuned on the Turbo setup, which favours Turbo. Krea 3 ran at 1536 × 2048 with the same base seed and no LoRAs, and Turbo and Raw at 1224 × 1632.</p>
+
+  <h3 class="sub">More from the same setup <small>8 of 15 finals, Krea 2 Turbo + realism LoRAs + skin-detail pass</small></h3>
+  <div class="kc-gallery">
+      <figure><img src="assets/img/krea-candid-cafe-laptop-window-light.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: a young man working on a laptop in a café by a window"><figcaption>Café, laptop, window light</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-park-trail-selfie.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: a woman taking a selfie on a park trail"><figcaption>Park trail, selfie</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-pub-table-flash.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: a man in a flannel shirt at a pub table, flash photo"><figcaption>Pub table, flash</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-birthday-at-home-flash.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: an older woman at a birthday party at home, flash photo"><figcaption>Birthday at home, flash</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-airport-gate-selfie.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: a man taking a selfie at an airport gate"><figcaption>Airport gate, selfie</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-concert-crowd-flash.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: a young man laughing in a concert crowd, flash photo"><figcaption>Concert crowd, flash</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-park-bench-overcast.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: an older man on a park bench on an overcast day"><figcaption>Park bench, overcast</figcaption></figure>
+      <figure><img src="assets/img/krea-candid-pub-flash.webp" width="720" height="960" loading="lazy" alt="AI-generated photo: a young woman laughing in a pub, flash photo"><figcaption>Pub, flash</figcaption></figure>
+  </div>
 </div></section>
 
 <!-- ============ LARK PRESS ============ -->
